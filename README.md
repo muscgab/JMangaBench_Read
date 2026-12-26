@@ -25,7 +25,7 @@ Ranked by composite score (defined in [Scoring](#scoring)). 7,789 boxes; models 
 | # | Model | Arch | Params | Composite ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
 |---|---|---|---|---|---|---|---|
 | 1 | manga-ocr-charspot-v2-base † ◆ | CharDet | 47.2M | **98.82** | 0.55 | 95.99 | 83.93 |
-| 2 | Hayai v2.7 Supernova p256 | AR | 158M | **98.72** | 1.80 | 95.17 | 83.30 |
+| 2 | Hayai v2.7 Supernova auto | AR | 158M | **98.78** | 0.81 | 95.63 | 83.82 |
 | 3 | manga-ocr-charspot-v2-small † ◆ | CharDet | 10.3M | **98.62** | 0.70 | 95.21 | 83.25 |
 | 4 | manga-ocr-charspot-v2-tiny † ◆ | CharDet | 5.3M | **98.44** | 0.77 | 94.72 | 82.78 |
 | 5 | manga-ocr-charspot-v2-nano † ◆ | CharDet | 1.9M | **97.61** | 1.10 | 92.41 | 80.74 |
@@ -223,7 +223,7 @@ $$\text{Composite} = 100 \times \tfrac{1}{2}\left(\overline{s}_{\text{printed}} 
 | PaddleOCR-VL-For-Manga | [jzhang533/PaddleOCR-VL-For-Manga](https://huggingface.co/jzhang533/PaddleOCR-VL-For-Manga) | fp16; greedy; prompt `OCR:`; batched with per-image vision attention, at most 16 crops per batch |
 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6`, commit `57e7c650` | bf16 on an Ascend 910B; the model card's code: PEFT merge of the LoRA, then `lm.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; batches of 16 sorted by crop area, left padding |
 | ns3-98k † | [ns3-98k](https://huggingface.co/muscgab/manga-ocr-ar-experimental/tree/ns3-98k) | FP16, CUDA graphs for encoding and decoding |
-| Hayai v2.7 Supernova p256 | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) | 256 patches, FP16 CUDA Graph |
+| Hayai v2.7 Supernova auto | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0) | model card default `max_patches="auto"`, the model's own generation code, FP16 CUDA Graph; weights as published on 2026-12-26 |
 | baberuOCR v1.1 | [genshiai-daichi/baberu-ocr](https://huggingface.co/genshiai-daichi/baberu-ocr) (weights = tag v1.1) | fp16; README generation settings, except at most 128 new tokens (README default 256; the longest output is 100 tokens, so the limit is never reached) |
 | mangaOCR | [kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base) | fp16; package defaults otherwise |
 

@@ -25,7 +25,7 @@ JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率�
 | # | 模型 | 架构 | 参数量 | 综合分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
 |---|---|---|---|---|---|---|---|
 | 1 | manga-ocr-charspot-v2-base † ◆ | CharDet | 47.2M | **98.82** | 0.55 | 95.99 | 83.93 |
-| 2 | Hayai v2.7 Supernova p256 | AR | 158M | **98.72** | 1.80 | 95.17 | 83.30 |
+| 2 | Hayai v2.7 Supernova auto | AR | 158M | **98.78** | 0.81 | 95.63 | 83.82 |
 | 3 | manga-ocr-charspot-v2-small † ◆ | CharDet | 10.3M | **98.62** | 0.70 | 95.21 | 83.25 |
 | 4 | manga-ocr-charspot-v2-tiny † ◆ | CharDet | 5.3M | **98.44** | 0.77 | 94.72 | 82.78 |
 | 5 | manga-ocr-charspot-v2-nano † ◆ | CharDet | 1.9M | **97.61** | 1.10 | 92.41 | 80.74 |
@@ -223,7 +223,7 @@ $$\text{综合分} = 100 \times \tfrac{1}{2}\left(\overline{s}_{\text{印刷}} +
 | PaddleOCR-VL-For-Manga | [jzhang533/PaddleOCR-VL-For-Manga](https://huggingface.co/jzhang533/PaddleOCR-VL-For-Manga) | fp16；贪心解码；提示词 `OCR:`；批量推理使用逐图视觉注意力，每批最多 16 张 |
 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录，commit `57e7c650` | Ascend 910B 上 bf16；模型卡代码：PEFT 合并 LoRA 后加载 `lm.safetensors`；提示词 `OCR:`；贪心解码；最多 80 个新 token；按裁图面积排序每批 16 框、左填充 |
 | ns3-98k † | [ns3-98k](https://huggingface.co/muscgab/manga-ocr-ar-experimental/tree/ns3-98k) | FP16，编码与解码 CUDA Graph |
-| Hayai v2.7 Supernova p256 | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) | 256 patch，FP16 CUDA Graph |
+| Hayai v2.7 Supernova auto | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0) | 模型卡默认的 `max_patches="auto"`，模型自带的生成代码，FP16 CUDA Graph；2026-12-26 时的权重 |
 | baberuOCR v1.1 | [genshiai-daichi/baberu-ocr](https://huggingface.co/genshiai-daichi/baberu-ocr)（权重 = tag v1.1） | fp16；README 默认生成参数，但最多生成 128 个 token（README 默认 256；最长输出 100 个 token，没有触及上限） |
 | mangaOCR | [kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base) | fp16；其余为 manga-ocr 包默认设置 |
 
