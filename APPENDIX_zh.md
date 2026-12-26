@@ -375,6 +375,7 @@ v1.3 新增框的审核队列（候选为新页面上三家文字类型多数不
 | v1.3.3（模型） | 2026-12-26 | 排行榜与附录各表新增 manga-ocr-charspot-v2-base、-small、-tiny、-nano（本评测集作者的模型），只测准确率（`model.onnx`，fp32，CPU）；预测文件 `data/predictions/batch1/manga_ocr_charspot_v2_*.jsonl`；未跑拟声词集与整页批量。排行榜、附录和网页删去速度列、测速章节和速度图（原因见 README）；图改为准确率对参数量；`speed/` 保留存档。框、标签和评分不变 |
 | v1.3.3（模型） | 2026-12-26 | Hayai v2.7 Supernova 用现在公开的权重（[`d57661b`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0)）和模型卡默认的 `max_patches="auto"` 重跑：综合分 98.72 → 98.78，CER 1.80 → 0.81，EM 95.17 → 95.63。原来那行用的是 [`517bdee`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) 的权重和 256 patch，预测文件仍在 `data/predictions/`。 |
 | v1.3.4 | 2026-12-26 | 人工复核 118 个被标记的框（见 A5）：改正 48 个标签，删除 44 框，保留 26 框；共 1,845 页 7,745 框（hard 761，gold 1,241）。新增字段 `recheck` 和文件 `data/changes_v1.3.4.jsonl`。用原有预测重算全部分数（各 OCR 模型 EM +0.24 至 +0.73，LLM 识别器 −0.41 至 −0.20；manga-ocr-charspot-nano 与 Preview 名次互换）。EM 与 EM NFKC 差距表的最后一列改为全部模型用同一规则统计；此前有 8 个模型漏算了心号等符号。RIN 和拟声词集不变 |
+| v1.3.4（页面） | 2026-12-26 | 撤下准确率与参数量的图和交互式榜单（网页），README 和本附录的表格保留。最后一个带图和网页的版本：提交 `6ab2ff1`。框、标签、预测和成绩不变 |
 
 **v1.3 的改动**
 

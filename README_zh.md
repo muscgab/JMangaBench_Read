@@ -1,6 +1,6 @@
 # JMangaBench_Read v1.3.4：日文漫画 OCR 评测集
 
-[English](README.md) | [中文](README_zh.md) · [附录](APPENDIX_zh.md) · [交互式榜单](https://muscgab.github.io/JMangaBench_Read/) · [数据集（图片）](https://huggingface.co/datasets/muscgab/JMangaBench_Read)
+[English](README.md) | [中文](README_zh.md) · [附录](APPENDIX_zh.md) · [数据集（图片）](https://huggingface.co/datasets/muscgab/JMangaBench_Read)
 
 JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率。评测集收录读者要读、翻译流程要翻译的文字：台词、旁白和旁注。拟声词不收录。
 
@@ -80,12 +80,6 @@ JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率�
 - EM NFKC：只做 Unicode NFKC 后的完全匹配，供参考。它与 EM 的差距主要来自 RIN 合并的写法差异（见[评分](#评分)）。
 - 参数量取自公开权重文件；mangaOCR 按 fp32 权重文件大小估算。
 - 按板块、长度、文字类型的明细，以及 NFKC 结果，见[附录](APPENDIX_zh.md)。独立的拟声词集（380 框）上的分数见[附录 A7](APPENDIX_zh.md#a7-拟声词集)。
-
-### 准确率
-
-点击图片打开交互版（可切换板块：全部 / 新增 / 印刷 / 非印刷 / gold / hard）。勾选“更多模型”可查看实验模型和其他配置。
-
-[![综合分与参数量](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Read/)
 
 ### 为什么不再列速度
 

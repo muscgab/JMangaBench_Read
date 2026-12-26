@@ -1,6 +1,6 @@
 # JMangaBench_Read v1.3.4 — a Japanese manga OCR benchmark
 
-[English](README.md) | [中文](README_zh.md) · [Appendix](APPENDIX.md) · [Interactive leaderboard](https://muscgab.github.io/JMangaBench_Read/) · [Dataset (images)](https://huggingface.co/datasets/muscgab/JMangaBench_Read)
+[English](README.md) | [中文](README_zh.md) · [Appendix](APPENDIX.md) · [Dataset (images)](https://huggingface.co/datasets/muscgab/JMangaBench_Read)
 
 JMangaBench_Read evaluates the accuracy of OCR models on text boxes cropped from Japanese manga pages. The main set contains the text a reader reads and a translation pipeline translates: speech, narration and asides. Sound effects are excluded.
 
@@ -80,12 +80,6 @@ Ranked by composite score (defined in [Scoring](#scoring)). 7,745 boxes; models 
 - EM NFKC: exact match after Unicode NFKC only, for reference. The gap to EM comes mostly from spelling variants that RIN merges (see [Scoring](#scoring)).
 - Params from the published weight files; mangaOCR estimated from its fp32 file size.
 - Breakdowns by subset, length and role, and the NFKC results: [appendix](APPENDIX.md). Scores on the separate SFX set (380 boxes): [appendix A7](APPENDIX.md#a7-sfx-set).
-
-### Accuracy
-
-Click the chart to open the interactive version (subsets: all / new / printed / non-printed / gold / hard). Use "More models" to show experimental models and additional configurations.
-
-[![Composite score vs. parameter count](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Read/)
 
 ### Why speed was removed
 
