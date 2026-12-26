@@ -2,16 +2,15 @@
 
 [English](README.md) | [中文](README_zh.md) · [附录](APPENDIX_zh.md) · [交互式榜单](https://muscgab.github.io/JMangaBench_Read/) · [数据集（图片）](https://huggingface.co/datasets/muscgab/JMangaBench_Read)
 
-JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率和速度。评测集收录读者要读、翻译流程要翻译的文字：台词、旁白和旁注。拟声词不收录。
+JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率。评测集收录读者要读、翻译流程要翻译的文字：台词、旁白和旁注。拟声词不收录。
 
 - 7,789 个文字框，来自 1,847 页、1,847 位画师（每位画师一页）。
 - 全部页面首次发布于 2025-10-01 至 2026-10-01。
 - 标签来自三个 LLM 识别器和人工审核，其中 1,266 框经人工确认。
-- 在一张 RTX 2080 Ti 上测逐张延迟、整页延迟和最大吞吐。
 
 发现标签、分数或文档有错误，欢迎[提 issue](https://github.com/muscgab/JMangaBench_Read/issues) 联系我们。
 
-**v1.3 的变化**：新增 1,116 页上的 4,660 框；删除 v1.2 中的 13 框（规则见[选框与标注](#选框与标注)）；评分归一化更名为 RIN v1，并增加两条符号规则；全部模型在 RTX 2080 Ti 上以 fp16 重新测速。作者在模型开发中使用过 Read v1.2 和 1,021 个新框（见[开发用途说明](#开发用途说明)）；4,660 个新框上的分数单独列在[附录](APPENDIX_zh.md#a1-各板块准确率)。完整记录见[附录 A6](APPENDIX_zh.md#a6-版本记录)。
+**v1.3 的变化**：新增 1,116 页上的 4,660 框；删除 v1.2 中的 13 框（规则见[选框与标注](#选框与标注)）；评分归一化更名为 RIN v1，并增加两条符号规则；全部模型在 RTX 2080 Ti 上以 fp16 重新运行。作者在模型开发中使用过 Read v1.2 和 1,021 个新框（见[开发用途说明](#开发用途说明)）；4,660 个新框上的分数单独列在[附录](APPENDIX_zh.md#a1-各板块准确率)。完整记录见[附录 A6](APPENDIX_zh.md#a6-版本记录)。
 
 **v1.3.1 的变化（2026-10-17）**：评分归一化由 RIN v1 改为 RIN v1.1，实心心号 `♥`、`❤` 按 `♡` 计（标签本来就全用 `♡`）。框、标签和预测都不变，全部分数重新计算。各模型 EM 上升 0.17–0.37 个百分点，排名不变。
 
@@ -21,69 +20,73 @@ JMangaBench_Read 评测 OCR 模型在日文漫画文字框裁图上的准确率�
 
 ## 排行榜
 
-按综合分排序（定义见[评分](#评分)）。7,789 框，RTX 2080 Ti，fp16。
+按综合分排序（定义见[评分](#评分)）。7,789 框；除[参评模型](#参评模型)中注明的以外用 fp16。
 
-| # | 模型 | 架构 | 参数量 | 综合分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | 逐张延迟 ms ↓ | 整页延迟 ms（p50）↓ | 最大吞吐 张/秒 ↑ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hayai v2.7 Supernova p256 | AR | 158M | **98.72** | 1.80 | 95.17 | 83.30 | 33.3 | 65.0 | 331（b64） |
-| 2 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **97.48** | 1.50 | 91.71 | 80.60 | 11.0 | 43.0 | 260（b32） |
-| 3 | manga-ocr-nar-small † | NAR | 54M | **97.29** | 1.71 | 91.36 | 80.34 | 9.1 | 35.5 | 299（b48） |
-| 4 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **97.17** | 1.37 | 92.37 | 80.91 | 7.2 | 43.2 | 274（b112） |
-| 5 | Hayai v2.5 Nova p256 | AR | 157M | **96.60** | 2.95 | 87.19 | 74.84 | 53.0 | 249.1 | 194（b40） |
-| 6 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **96.39** | 2.29 | 89.09 | 78.57 | 8.4 | 35.0 | 287（b48） |
-| 7 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR（VLM） | 959M | **96.14** | 2.02 | 89.33 | 77.60 | — | — | — |
-| 8 | Preview † | NAR | 196M | **95.85** | 2.92 | 85.70 | 78.51 | 31.9 | 103.0 | 91（b16） |
-| 9 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **95.75** | 2.14 | 89.38 | 77.76 | 5.2 | 28.3 | 633（b8） |
-| 10 | Hayai v2.1 | AR | 156M | **95.47** | 2.67 | 84.72 | 78.01 | 141.7 | 300.6 | 87（b128） |
-| 11 | PaddleOCR-VL-For-Manga | AR（VLM） | 959M | **95.05** | 1.99 | 87.91 | 53.15 | 366.6 | 1024.4 | 6.6（b10） |
-| 12 | baberuOCR v1.1 | AR | 113M | **93.38** | 3.62 | 81.90 | 70.89 | 123.6 | 278.3 | 105（b256） |
-| 13 | mangaOCR | AR | 111M | **90.27** | 4.81 | 78.52 | 67.92 | 84.9 | 242.4 | 42（b56） |
-| – | GPT-6 Astra * | LLM | — | 99.46 | 0.24 | 98.02 | 93.38 | — | — | — |
-| – | GPT-6.1 Sol * | LLM | — | 99.34 | 0.28 | 97.73 | 97.69 | — | — | — |
-| – | Claude Opus 5.5 * | LLM | — | 98.05 | 0.59 | 95.60 | 88.33 | — | — | — |
+| # | 模型 | 架构 | 参数量 | 综合分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
+|---|---|---|---|---|---|---|---|
+| 1 | manga-ocr-charspot-v2-base † ◆ | CharDet | 47.2M | **98.82** | 0.55 | 95.99 | 83.93 |
+| 2 | Hayai v2.7 Supernova p256 | AR | 158M | **98.72** | 1.80 | 95.17 | 83.30 |
+| 3 | manga-ocr-charspot-v2-small † ◆ | CharDet | 10.3M | **98.62** | 0.70 | 95.21 | 83.25 |
+| 4 | manga-ocr-charspot-v2-tiny † ◆ | CharDet | 5.3M | **98.44** | 0.77 | 94.72 | 82.78 |
+| 5 | manga-ocr-charspot-v2-nano † ◆ | CharDet | 1.9M | **97.61** | 1.10 | 92.41 | 80.74 |
+| 6 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **97.48** | 1.50 | 91.71 | 80.60 |
+| 7 | manga-ocr-nar-small † | NAR | 54M | **97.29** | 1.71 | 91.36 | 80.34 |
+| 8 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **97.17** | 1.37 | 92.37 | 80.91 |
+| 9 | Hayai v2.5 Nova p256 | AR | 157M | **96.60** | 2.95 | 87.19 | 74.84 |
+| 10 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **96.39** | 2.29 | 89.09 | 78.57 |
+| 11 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR（VLM） | 959M | **96.14** | 2.02 | 89.33 | 77.60 |
+| 12 | Preview † | NAR | 196M | **95.85** | 2.92 | 85.70 | 78.51 |
+| 13 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **95.75** | 2.14 | 89.38 | 77.76 |
+| 14 | Hayai v2.1 | AR | 156M | **95.47** | 2.67 | 84.72 | 78.01 |
+| 15 | PaddleOCR-VL-For-Manga | AR（VLM） | 959M | **95.05** | 1.99 | 87.91 | 53.15 |
+| 16 | baberuOCR v1.1 | AR | 113M | **93.38** | 3.62 | 81.90 | 70.89 |
+| 17 | mangaOCR | AR | 111M | **90.27** | 4.81 | 78.52 | 67.92 |
+| – | GPT-6 Astra * | LLM | — | 99.46 | 0.24 | 98.02 | 93.38 |
+| – | GPT-6.1 Sol * | LLM | — | 99.34 | 0.28 | 97.73 | 97.69 |
+| – | Claude Opus 5.5 * | LLM | — | 98.05 | 0.59 | 95.60 | 88.33 |
 
 <details><summary>更多模型</summary>
 
-| # | 模型 | 架构 | 参数量 | 综合分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | 逐张延迟 ms ↓ | 整页延迟 ms（p50）↓ | 最大吞吐 张/秒 ↑ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| – | ns3-98k † | AR | 131M | **98.91** | 0.73 | 95.99 | 83.93 | 15.6 | 54.7 | 215（b32） |
-| – | nar-small-R16 † △ | NAR | 54M | **98.12** | 1.08 | 93.86 | 82.23 | 9.3 | 37.5 | 284（b48） |
-| – | e4 L3 † § | NAR | 54M | **97.30** | 1.70 | 91.21 | 80.05 | 42.8 | 71.9 | 227（b32） |
-| – | e4 L2 † § | NAR | 54M | **97.29** | 1.73 | 91.14 | 80.04 | 35.5 | 64.3 | 267（b48） |
-| – | e4 L1 † § | NAR | 54M | **97.16** | 1.94 | 90.64 | 79.66 | 28.3 | 58.1 | 282（b24） |
-| – | Hayai v2.5 Nova p384 | AR | 157M | **96.63** | 2.38 | 88.20 | 75.59 | 54.0 | 252.0 | 175（b48） |
-| – | Hayai v2.5 Nova p512 | AR | 157M | **96.57** | 2.35 | 88.12 | 75.27 | 55.4 | 264.4 | 111（b40） |
-| – | LoopNAR-α L2 † ‡ | NAR | 50M | **94.74** | 3.30 | 83.91 | 74.08 | 35.6 | 70.8 | 243（b48） |
-| – | LoopNAR-α L3 † ‡ | NAR | 50M | **94.72** | 3.20 | 83.91 | 74.19 | 42.7 | 76.9 | 224（b48） |
-| – | LoopNAR-α L1 † ‡ | NAR | 50M | **94.15** | 3.92 | 82.23 | 72.63 | 29.0 | 63.2 | 259（b56） |
+| # | 模型 | 架构 | 参数量 | 综合分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
+|---|---|---|---|---|---|---|---|
+| – | ns3-98k † | AR | 131M | **98.91** | 0.73 | 95.99 | 83.93 |
+| – | nar-small-R16 † △ | NAR | 54M | **98.12** | 1.08 | 93.86 | 82.23 |
+| – | e4 L3 † § | NAR | 54M | **97.30** | 1.70 | 91.21 | 80.05 |
+| – | e4 L2 † § | NAR | 54M | **97.29** | 1.73 | 91.14 | 80.04 |
+| – | e4 L1 † § | NAR | 54M | **97.16** | 1.94 | 90.64 | 79.66 |
+| – | Hayai v2.5 Nova p384 | AR | 157M | **96.63** | 2.38 | 88.20 | 75.59 |
+| – | Hayai v2.5 Nova p512 | AR | 157M | **96.57** | 2.35 | 88.12 | 75.27 |
+| – | LoopNAR-α L2 † ‡ | NAR | 50M | **94.74** | 3.30 | 83.91 | 74.08 |
+| – | LoopNAR-α L3 † ‡ | NAR | 50M | **94.72** | 3.20 | 83.91 | 74.19 |
+| – | LoopNAR-α L1 † ‡ | NAR | 50M | **94.15** | 3.92 | 82.23 | 72.63 |
 
 </details>
 
 - † 本评测集作者的模型（见[利益关联声明](#利益关联声明)）。
-- ns3-98k 是作者发布的实验模型，按 Hard 选点，列在“更多模型”中，在 RTX 2080 Ti（Xeon Platinum 8255C）上用同一 FP16 后端完成三项测速。
+- ns3-98k 是作者发布的实验模型，按 Hard 选点，列在“更多模型”中，用 FP16 运行。
 - ‡ 试验模型，未发布。L1/L2/L3 为解码器循环圈数，权重相同。
 - § e4：作者此前的主线检查点（与 manga-ocr-nar-small 同一结构系列，按 3 圈训练），已作为参照模型发布（[muscgab/mangaocr-nar-looped-e4-exp](https://huggingface.co/muscgab/mangaocr-nar-looped-e4-exp)）。L1/L2/L3 为推理时的解码器圈数。
-- ¶ manga-ocr-base-CPT-flex：mangaOCR（[kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base)）由作者在 manga-ocr-nar-small 的训练数据上继续预训练；结构不变，换用 6,817 字的新词表，输入保持长宽比（最多 196 个 patch）。速度用其发布包的 CUDA 路径（CUDA 图 + GPU 预处理）测得，该路径在全部 7,789 框上与普通路径输出一致；编码器 fp16、解码器 fp32。224 × 224 的版本（manga-ocr-base-CPT）不列入。
-- ∥ manga-ocr-nar-small-distil：由 manga-ocr-nar-small 蒸馏得到（保留 12 层编码器中的 6 层，解码器宽度 384，参数 30M），以 int8 量化训练。GPU 各列使用其发布的 CUDA 后端，在 fp16 中模拟 int8 运算（CUDA 图）。CPU 上以 int8 ONNX 运行（EM 按 RIN v1 计）：全部 7,789 框，Xeon Gold 6148 上 EM 88.92、每框 37.3 ms（p50，8 线程，含预处理，u8u8）；M1 Pro 上 EM 88.91、每框 21.0 ms（u8s8）。
-- ◇ manga-ocr-charspot-small、manga-ocr-charspot-nano：逐字检测 + 学习的阅读顺序，没有文本解码器（架构记作“CharDet”）。速度用随模型发布的 CUDA 后端测得：manga-ocr-charspot-small 为 fp32（常见形状用 CUDA 图，缩放在 GPU 上做），manga-ocr-charspot-nano 的稠密网络为 fp16（CUDA 图）。两者也能在 CPU 上以 ONNX 运行（见模型页）。
+- ¶ manga-ocr-base-CPT-flex：mangaOCR（[kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base)）由作者在 manga-ocr-nar-small 的训练数据上继续预训练；结构不变，换用 6,817 字的新词表，输入保持长宽比（最多 196 个 patch）。输出取自其发布包的 CUDA 路径，该路径在全部 7,789 框上与普通路径输出一致；编码器 fp16、解码器 fp32。224 × 224 的版本（manga-ocr-base-CPT）不列入。
+- ∥ manga-ocr-nar-small-distil：由 manga-ocr-nar-small 蒸馏得到（保留 12 层编码器中的 6 层，解码器宽度 384，参数 30M），以 int8 量化训练。输出取自其发布的 CUDA 后端，在 fp16 中模拟 int8 运算。CPU 上以 int8 ONNX 运行（全部 7,789 框，按 RIN v1 计）：Xeon Gold 6148 上 EM 88.92（u8u8），M1 Pro 上 88.91（u8s8）。
+- ◇ manga-ocr-charspot-small、manga-ocr-charspot-nano：逐字检测 + 学习的阅读顺序，没有文本解码器（架构记作“CharDet”）。输出取自随模型发布的 CUDA 后端：manga-ocr-charspot-small 为 fp32（缩放在 GPU 上做），manga-ocr-charspot-nano 的稠密网络为 fp16。两者也能在 CPU 上以 ONNX 运行（见模型页）。
+- ◆ manga-ocr-charspot-v2（base、small、tiny、nano，2026-12-26 加入）：本评测集作者的逐字检测模型第二代（学习的阅读顺序，没有文本解码器；[发布包 2.2.0](https://github.com/muscgab/manga-ocr-charspot)；权重：[base](https://huggingface.co/muscgab/manga-ocr-charspot-v2-base), [small](https://huggingface.co/muscgab/manga-ocr-charspot-v2-small), [tiny](https://huggingface.co/muscgab/manga-ocr-charspot-v2-tiny), [nano](https://huggingface.co/muscgab/manga-ocr-charspot-v2-nano)）。输出取自各模型发布的 `model.onnx`（fp32），逐张识别，用发布包的 ONNX Runtime 后端在 CPU 上运行。停训和选发布断点时用过 Read v1.2（3,142 框）和 JMangaBench_Hard 固定的 500 框，所以 v1.2 那部分框上的成绩略偏乐观。没有用于此的 v1.3 新增 4,660 框上的 EM：base 96.18，small 95.34，tiny 94.85，nano 92.51。
 - △ nar-small-R16：本评测集作者的实验模型，列在“更多模型”中、不排名；权重在 [muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16) 的 `r16` 分支（不是正式发布，`main` 不变）。manga-ocr-nar-small 用真实漫画、长文本合成数据和它原来的训练集继续训练，输出长度从 64 字提高到 160 字；结构相同，只是输出位置从 65 个改为 161 个，CUDA 推理路径相同，fp16（权重为 fp16 做了等价缩放；fp16 与 fp32 输出在 7,789 框中 7,785 框相同）。它替换了同一训练系列更早的检查点 nar-small-R6（2026-10-22 上榜）。比较这一系列的训练方案时看过它在本版评测集上的成绩。
-- ※ PaddleOCR-VL-1.6 manga LoRA v6：[sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录（commit 57e7c650），在 [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) 上微调（视觉塔 LoRA，18 层解码器全量训练）；训练数据包括 Manga109-s 与 COO。只测准确率：在 Ascend 910B NPU 上以 bf16 运行，加载与生成用其模型卡的代码（每批 16 框、贪心解码、最多 80 个新 token；128 个测试框上 batch 16 与 batch 1 输出全部一致；7,789 个输出中 4 个达到 80 token 上限）。未测速度，因此速度各列为空，图中也没有它。裁图与其他模型一样原样输入（其模型卡建议留 12% 边距）。预测文件保留其输出中的换行，RIN 会去掉。未跑拟声词集。
+- ※ PaddleOCR-VL-1.6 manga LoRA v6：[sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录（commit 57e7c650），在 [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) 上微调（视觉塔 LoRA，18 层解码器全量训练）；训练数据包括 Manga109-s 与 COO。在 Ascend 910B NPU 上以 bf16 运行，加载与生成用其模型卡的代码（每批 16 框、贪心解码、最多 80 个新 token；128 个测试框上 batch 16 与 batch 1 输出全部一致；7,789 个输出中 4 个达到 80 token 上限）。裁图与其他模型一样原样输入（其模型卡建议留 12% 边距）。预测文件保留其输出中的换行，RIN 会去掉。未跑拟声词集。
 - \* LLM 识别器。hard 以外的 7,005 个标签就是三家一致的读法，因此这几行仅供参考，不参与排名（[附录 A4](APPENDIX_zh.md#a4-llm-参考分数不参与排名)）。
-- 准确率各列用 batch = 1 的输出（PaddleOCR-VL-1.6 manga LoRA v6 为每批 16 框，见 ※）。整页批量推理下综合分变化不超过 0.02。
+- 准确率各列用 batch = 1 的输出（PaddleOCR-VL-1.6 manga LoRA v6 为每批 16 框，见 ※）。一页的全部框作为一个 batch 识别时（输出见 `data/predictions/page/`），综合分变化不超过 0.02。
 - EM NFKC：只做 Unicode NFKC 后的完全匹配，供参考。它与 EM 的差距主要来自 RIN 合并的写法差异（见[评分](#评分)）。
-- `bN`：最大吞吐对应的 batch 大小。
 - 参数量取自公开权重文件；mangaOCR 按 fp32 权重文件大小估算。
-- 按板块、长度、文字类型的明细，测速明细，以及 NFKC 结果，见[附录](APPENDIX_zh.md)。独立的拟声词集（380 框）上的分数见[附录 A7](APPENDIX_zh.md#a7-拟声词集)。
+- 按板块、长度、文字类型的明细，以及 NFKC 结果，见[附录](APPENDIX_zh.md)。独立的拟声词集（380 框）上的分数见[附录 A7](APPENDIX_zh.md#a7-拟声词集)。
 
-### 准确率与速度
+### 准确率
 
 点击图片打开交互版（可切换板块：全部 / 新增 / 印刷 / 非印刷 / gold / hard）。勾选“更多模型”可查看实验模型和其他配置。
 
-[![综合分与整页延迟](figures/pareto_page.png)](https://muscgab.github.io/JMangaBench_Read/)
+[![综合分与参数量](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Read/)
 
-[![综合分与逐张延迟](figures/pareto_image.png)](https://muscgab.github.io/JMangaBench_Read/)
+### 为什么不再列速度
 
-一次读一页、页与页之间不停顿时，每页耗时中位数：manga-ocr-charspot-nano 33 ms，manga-ocr-nar-small-distil 35 ms，manga-ocr-nar-small 37 ms，manga-ocr-base-CPT-flex 和 manga-ocr-charspot-small 各 50 ms，Hayai v2.5 Nova p384 245 ms，Hayai v2.1 345 ms（[附录 A2](APPENDIX_zh.md#a2-测速明细)）。
+原来列出的速度主要反映各家在加速实现上下了多少功夫，而不是模型本身：同样的权重、同一张 RTX 2080 Ti，作者的第一代 charspot base 模型（不在本榜单上）用 ONNX Runtime（fp32）每张裁图 15.2 ms，用专门为它写的 GPU 内核（fp16）是 3.7 ms（两个数字取自该模型的说明文档，计时用的裁图集合不同）。使用者多半把模型接进自己的程序和运行环境，这些数字预测不了他们实际得到的速度。本评测集和部分参评模型出自同一作者，而这些模型做过专门加速，这样比较对其他模型不公平。速度数据和速度图已于 2026-12-26 删除，含旧数据的最后一个版本见[提交 2b9162c](https://github.com/muscgab/JMangaBench_Read/tree/2b9162cf7ce398b829da0306b8c6d252d23f8061)。
 
 ## 数据
 
@@ -165,7 +168,7 @@ v1.2 的标签没有改动。审核界面只显示三家 LLM 读法，不显示�
 
 ### 开发用途说明
 
-作者把 Read v1.2（3,142 框）用作 manga-ocr-nar-small 及其前代模型的开发集，用于模型选择、对照实验和错误分析。第二个开发集“Sol 手写”（同一候选池中被 GPT-6.1 Sol 判为手写的 2,248 框，标签为 LLM 读法）自 2026-10-09 起用于训练中验证、数据与结构对照和错误分析；它与 v1.3 新增框重合 1,021 框，即 1,110 个新增非印刷框中的 1,004 框，另有 17 个印刷框。合成训练数据的设计参考了在候选池上测得的汇总统计（不含 v1.2 的页面）；这些页面包含 4,660 个新框所在的页面。相关统计公开在 [`docs/pool_stats/`](docs/pool_stats/)。候选池和评测集的图片均未用于训练。新框上的分数见[附录 A1](APPENDIX_zh.md#a1-各板块准确率)，其中非印刷部分大多与 Sol 手写集重合。manga-ocr-base-CPT-flex 使用与 manga-ocr-nar-small 相同的训练数据；训练期间有两个中间检查点在 Read v1.3 上评测过，仅用于监控，发布的权重是训练最后一步的权重。
+作者把 Read v1.2（3,142 框）用作 manga-ocr-nar-small 及其前代模型的开发集，用于模型选择、对照实验和错误分析。第二个开发集“Sol 手写”（同一候选池中被 GPT-6.1 Sol 判为手写的 2,248 框，标签为 LLM 读法）自 2026-10-09 起用于训练中验证、数据与结构对照和错误分析；它与 v1.3 新增框重合 1,021 框，即 1,110 个新增非印刷框中的 1,004 框，另有 17 个印刷框。合成训练数据的设计参考了在候选池上测得的汇总统计（不含 v1.2 的页面）；这些页面包含 4,660 个新框所在的页面。相关统计公开在 [`docs/pool_stats/`](docs/pool_stats/)。候选池和评测集的图片均未用于训练。新框上的分数见[附录 A1](APPENDIX_zh.md#a1-各板块准确率)，其中非印刷部分大多与 Sol 手写集重合。manga-ocr-base-CPT-flex 使用与 manga-ocr-nar-small 相同的训练数据；训练期间有两个中间检查点在 Read v1.3 上评测过，仅用于监控，发布的权重是训练最后一步的权重。charspot v2（2026-12-26 加入）用 Read v1.2（3,142 框）和 JMangaBench_Hard 固定的 500 框决定停训和选点。训练时去掉了文字与某个 Read 标签相同的 8 字及以上裁图；它的私有训练语料没有和评测集页面做整页去重，不能排除少量页面重合。它的伪标签由多个 OCR 模型投票得到，其中包括 Hayai v2.5 Nova 和 PaddleOCR-VL-For-Manga。
 
 ## 评分
 
@@ -198,21 +201,6 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}$$
 
 $$\text{综合分} = 100 \times \tfrac{1}{2}\left(\overline{s}_{\text{印刷}} + \overline{s}_{\text{非印刷}}\right)$$
 
-## 测速
-
-每个模型使用一张 RTX 2080 Ti（11 GB），全部模型使用 fp16（该卡没有高速 bf16）。每次运行绑定在 2× Xeon Gold 6148 主机的 8–10 个 CPU 核上，计算库线程数上限为 8；最多 4 个模型同时运行，每张卡一个。图片预先解码到内存。计时包含模型自带的预处理和解码，并做 GPU 同步。
-
-| 指标 | 测法 |
-|---|---|
-| 逐张延迟 | batch = 1，单进程；预热后对全部 7,789 张裁图取平均 |
-| 整页延迟 | 896 批，批大小按真实每页框数分布（平均 8.7、最大 45）；单进程，含预处理；取每批耗时 p50 |
-| 最大吞吐 | 512 张裁图；4 个进程与 GPU 并行做预处理（主进程 3 个线程）；batch 搜到显存上限；最佳 batch 下 3 次取中位数 |
-| 一次一页、第一框 | 见[附录 A2](APPENDIX_zh.md#a2-测速明细) |
-
-Read v1.2 在 RTX 3080 Ti 上、按各模型默认精度测速，两个版本的速度不能直接比较。
-
-GPU 空闲几秒后，驱动会降低频率，下一次请求会变慢（Hayai v2.5 Nova p384 空闲 20 s 后第一框由 51.5 ms 变为 81.7 ms）。所有模型都有这种情况，见[附录 A2](APPENDIX_zh.md#a2-测速明细)。
-
 ## 参评模型
 
 | 模型 | 权重 | 设置 |
@@ -222,6 +210,10 @@ GPU 空闲几秒后，驱动会降低频率，下一次请求会变慢（Hayai v
 | manga-ocr-nar-small-distil † | [muscgab/manga-ocr-nar-small-distil](https://huggingface.co/muscgab/manga-ocr-nar-small-distil) | fp16 模拟 int8；随模型发布的推理代码 |
 | manga-ocr-charspot-small † | [muscgab/manga-ocr-charspot-small](https://huggingface.co/muscgab/manga-ocr-charspot-small) | fp32；随模型发布的 CUDA 后端（CUDA 图） |
 | manga-ocr-charspot-nano † | [muscgab/manga-ocr-charspot-nano](https://huggingface.co/muscgab/manga-ocr-charspot-nano) | 稠密网络 fp16；随模型发布的 CUDA 后端（CUDA 图） |
+| manga-ocr-charspot-v2-base † | [muscgab/manga-ocr-charspot-v2-base](https://huggingface.co/muscgab/manga-ocr-charspot-v2-base) | fp32；发布包 2.2.0 的 `model.onnx`，ONNX Runtime（CPU）；逐张识别 |
+| manga-ocr-charspot-v2-small † | [muscgab/manga-ocr-charspot-v2-small](https://huggingface.co/muscgab/manga-ocr-charspot-v2-small) | fp32；发布包 2.2.0 的 `model.onnx`，ONNX Runtime（CPU）；逐张识别 |
+| manga-ocr-charspot-v2-tiny † | [muscgab/manga-ocr-charspot-v2-tiny](https://huggingface.co/muscgab/manga-ocr-charspot-v2-tiny) | fp32；发布包 2.2.0 的 `model.onnx`，ONNX Runtime（CPU）；逐张识别 |
+| manga-ocr-charspot-v2-nano † | [muscgab/manga-ocr-charspot-v2-nano](https://huggingface.co/muscgab/manga-ocr-charspot-v2-nano) | fp32；发布包 2.2.0 的 `model.onnx`，ONNX Runtime（CPU）；逐张识别 |
 | nar-small-R16 † | [muscgab/manga-ocr-nar-small 的 `r16` 分支](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16) | fp16；该分支的推理代码（`cuda` 后端） |
 | e4 † | [muscgab/mangaocr-nar-looped-e4-exp](https://huggingface.co/muscgab/mangaocr-nar-looped-e4-exp) | fp16（训练代码）；解码器 1/2/3 圈 |
 | LoopNAR-α † | 未发布 | fp16；解码器 1/2/3 圈 |
@@ -229,7 +221,7 @@ GPU 空闲几秒后，驱动会降低频率，下一次请求会变慢（Hayai v
 | Hayai v2.1 | [JustANormalTinkerer/hayai-ocr-v2](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2)（main 分支 = v2.1） | 256 patch；贪心解码；fp16 |
 | Hayai v2.5 Nova | [JustANormalTinkerer/hayai-ocr-v2.5-nova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.5-nova) | 256 / 384 / 512 patch；其余同上 |
 | PaddleOCR-VL-For-Manga | [jzhang533/PaddleOCR-VL-For-Manga](https://huggingface.co/jzhang533/PaddleOCR-VL-For-Manga) | fp16；贪心解码；提示词 `OCR:`；批量推理使用逐图视觉注意力，每批最多 16 张 |
-| PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录，commit `57e7c650` | Ascend 910B 上 bf16（未测速）；模型卡代码：PEFT 合并 LoRA 后加载 `lm.safetensors`；提示词 `OCR:`；贪心解码；最多 80 个新 token；按裁图面积排序每批 16 框、左填充 |
+| PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录，commit `57e7c650` | Ascend 910B 上 bf16；模型卡代码：PEFT 合并 LoRA 后加载 `lm.safetensors`；提示词 `OCR:`；贪心解码；最多 80 个新 token；按裁图面积排序每批 16 框、左填充 |
 | ns3-98k † | [ns3-98k](https://huggingface.co/muscgab/manga-ocr-ar-experimental/tree/ns3-98k) | FP16，编码与解码 CUDA Graph |
 | Hayai v2.7 Supernova p256 | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) | 256 patch，FP16 CUDA Graph |
 | baberuOCR v1.1 | [genshiai-daichi/baberu-ocr](https://huggingface.co/genshiai-daichi/baberu-ocr)（权重 = tag v1.1） | fp16；README 默认生成参数，但最多生成 128 个 token（README 默认 256；最长输出 100 个 token，没有触及上限） |
@@ -239,11 +231,11 @@ GPU 空闲几秒后，驱动会降低频率，下一次请求会变慢（Hayai v
 
 ## 利益关联声明
 
-manga-ocr-nar-small、nar-small-R16、manga-ocr-nar-small-distil、manga-ocr-charspot-small、manga-ocr-charspot-nano、manga-ocr-base-CPT-flex、e4、LoopNAR-α 和 Preview 是本评测集作者的模型。
+manga-ocr-nar-small、nar-small-R16、manga-ocr-nar-small-distil、manga-ocr-charspot-small、manga-ocr-charspot-nano、manga-ocr-charspot-v2-base / small / tiny / nano、manga-ocr-base-CPT-flex、e4、LoopNAR-α 和 Preview 是本评测集作者的模型。
 
 - 标签来自三个第三方 LLM 和人工审核。审核界面只显示 LLM 读法，不显示任何 OCR 模型的输出。
-- Read v1.2 在作者模型的开发中使用过（见[开发用途说明](#开发用途说明)）。v1.3 成形之前，有 1,021 个新框已在开发集中。选框和标签不使用任何 OCR 模型的输出。
-- 公开全部模型预测、评分脚本和测速脚本。
+- Read v1.2 在作者模型的开发中使用过（见[开发用途说明](#开发用途说明)）。v1.3 成形之前，有 1,021 个新框已在开发集中。charspot v2（◆）停训和选发布断点时用过 Read v1.2 和 JMangaBench_Hard 的 500 框。选框和标签不使用任何 OCR 模型的输出。
+- 公开全部模型预测和评分脚本。
 
 ## 局限
 
@@ -253,8 +245,7 @@ manga-ocr-nar-small、nar-small-R16、manga-ocr-nar-small-distil、manga-ocr-cha
 - 拟声词按 LLM 文字类型标签排除；标为对白的框未逐框核对。
 - 评测框经 LLM 筛选，被判为无法辨认的框未收录。
 - 所有框都由同一个检测器（AnimeText YOLO12x）裁出，是紧贴文字的文字块。成绩不一定适用于其他裁法：整个气泡（气泡检测器）或单行文字。用 AnimeText 系裁图训练的模型（包括我们的模型和 Hayai）在训练中见过类似的裁法。
-- 单一来源类型（近期同人与原创作品），单一显卡型号。
-- 在最大吞吐 batch 下，输出与 batch = 1 一致的框占 99.6%–100%。
+- 单一来源类型（近期同人与原创作品）。
 
 ## 使用方法
 
@@ -272,7 +263,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `data/predictions/` | 榜单全部模型的输出（batch = 1 与整页；拟声词集在 `sfx_batch1/`） |
 | `data/gt_sfx.jsonl` | v1.2 拟声词集（380 框），标签未改动；按 v1.3 设置的分数见[附录 A7](APPENDIX_zh.md#a7-拟声词集) |
 | `eval/` | 评分脚本与 RIN 归一化代码 |
-| `speed/` | 测速脚本 |
+| `speed/` | 测速脚本（存档，不再更新） |
 | [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Read) | 原始分辨率裁图：`main/<key>.png`（split `test`） |
 
 `gt.jsonl` 字段：`key`、`file`、`text`、`text_rin`、`n_chars`、`gold`、`gold_hard`、`gold_random_audit`、`printed`、`non_printed`、`font`、`role`、`orientation`、`crop_wh`、`page_id`、`box`、`rating`、`origin`（`v1.2` / `new`）、`review`。
@@ -281,7 +272,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 
 ## 纠错
 
-发现任何错误（标签错误、不该收录的框、评分或测速问题），欢迎[提 issue](https://github.com/muscgab/JMangaBench_Read/issues)。修正会进入下一版，并记录在[附录 A6](APPENDIX_zh.md#a6-版本记录)。
+发现任何错误（标签错误、不该收录的框、评分问题），欢迎[提 issue](https://github.com/muscgab/JMangaBench_Read/issues)。修正会进入下一版，并记录在[附录 A6](APPENDIX_zh.md#a6-版本记录)。
 
 ## 许可证
 

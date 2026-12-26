@@ -3,7 +3,6 @@
 [English](APPENDIX.md) | [中文](APPENDIX_zh.md) · [Back to README](README.md)
 
 - [A1. Accuracy by subset](#a1-accuracy-by-subset)
-- [A2. Speed details](#a2-speed-details)
 - [A3. LLM readers](#a3-llm-readers)
 - [A4. LLM reference scores (not ranked)](#a4-llm-reference-scores-not-ranked)
 - [A5. Human review](#a5-human-review)
@@ -25,7 +24,11 @@ All numbers use batch = 1 outputs. CER, EM and 1-NED are computed after RIN v1.2
 | Model | All (7,789) | New (4,660) | v1.2 kept (3,129) | Hard (784) | Gold (1,266) | Non-printed (1,912) | Printed (5,877) | 1–4 ch (1,504) | 5–16 ch (4,675) | 17–32 ch (1,441) | >32 ch (169) | Vertical (7,158) | Horizontal (439) | Dialogue (6,948) | Narration (504) | Other (331) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ns3-98k | 0.73 | 0.62 | 0.88 | 3.87 | 2.49 | 1.41 | 0.58 | 1.68 | 0.53 | 0.36 | 2.89 | 0.54 | 3.59 | 0.57 | 0.50 | 4.63 |
+| manga-ocr-charspot-v2-base | 0.55 | 0.54 | 0.56 | 1.89 | 1.28 | 1.57 | 0.34 | 1.68 | 0.57 | 0.31 | 0.68 | 0.49 | 1.33 | 0.52 | 0.46 | 1.39 |
 | Hayai v2.7 Supernova p256 | 1.80 | 1.11 | 2.86 | 8.14 | 5.39 | 1.84 | 1.79 | 1.75 | 0.58 | 1.75 | 9.70 | 1.49 | 6.88 | 1.54 | 1.02 | 9.21 |
+| manga-ocr-charspot-v2-small | 0.70 | 0.68 | 0.73 | 2.28 | 1.53 | 2.00 | 0.43 | 1.79 | 0.70 | 0.47 | 0.96 | 0.61 | 2.02 | 0.64 | 0.67 | 2.09 |
+| manga-ocr-charspot-v2-tiny | 0.77 | 0.76 | 0.79 | 2.67 | 1.78 | 2.35 | 0.45 | 2.06 | 0.74 | 0.54 | 1.08 | 0.67 | 2.24 | 0.69 | 0.75 | 2.58 |
+| manga-ocr-charspot-v2-nano | 1.10 | 1.06 | 1.15 | 3.82 | 2.58 | 3.74 | 0.55 | 3.03 | 1.14 | 0.65 | 1.45 | 0.89 | 3.99 | 0.96 | 1.04 | 4.11 |
 | manga-ocr-base-CPT-flex | 1.50 | 1.40 | 1.66 | 6.79 | 4.52 | 3.58 | 1.07 | 3.39 | 1.21 | 0.66 | 5.74 | 1.12 | 7.08 | 1.18 | 1.52 | 8.72 |
 | manga-ocr-nar-small | 1.71 | 1.61 | 1.86 | 7.13 | 4.82 | 4.12 | 1.21 | 3.24 | 1.39 | 0.84 | 6.42 | 1.31 | 7.61 | 1.35 | 1.57 | 9.96 |
 | manga-ocr-charspot-small | 1.37 | 1.25 | 1.54 | 5.64 | 3.77 | 4.42 | 0.74 | 4.12 | 1.24 | 0.73 | 3.10 | 1.02 | 6.76 | 1.05 | 1.40 | 8.34 |
@@ -56,7 +59,11 @@ All numbers use batch = 1 outputs. CER, EM and 1-NED are computed after RIN v1.2
 | Model | All (7,789) | New (4,660) | v1.2 kept (3,129) | Hard (784) | Gold (1,266) | Non-printed (1,912) | Printed (5,877) | 1–4 ch (1,504) | 5–16 ch (4,675) | 17–32 ch (1,441) | >32 ch (169) | Vertical (7,158) | Horizontal (439) | Dialogue (6,948) | Narration (504) | Other (331) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ns3-98k | 95.99 | 96.05 | 95.91 | 83.04 | 88.63 | 92.26 | 97.21 | 95.35 | 96.66 | 95.42 | 88.17 | 96.28 | 93.17 | 96.29 | 95.83 | 90.63 |
+| manga-ocr-charspot-v2-base | 95.99 | 96.18 | 95.72 | 84.44 | 89.42 | 90.85 | 97.67 | 95.28 | 96.36 | 96.39 | 88.76 | 96.31 | 92.48 | 96.21 | 96.23 | 91.24 |
 | Hayai v2.7 Supernova p256 | 95.17 | 95.32 | 94.95 | 79.46 | 86.41 | 90.22 | 96.78 | 95.21 | 96.24 | 94.24 | 73.37 | 95.66 | 88.84 | 95.65 | 94.44 | 86.71 |
+| manga-ocr-charspot-v2-small | 95.21 | 95.34 | 95.01 | 82.27 | 87.91 | 89.02 | 97.23 | 95.08 | 95.66 | 94.80 | 87.57 | 95.79 | 88.15 | 95.60 | 96.23 | 86.40 |
+| manga-ocr-charspot-v2-tiny | 94.72 | 94.85 | 94.53 | 79.59 | 86.02 | 86.92 | 97.26 | 94.61 | 95.32 | 94.10 | 84.62 | 95.38 | 87.02 | 95.26 | 94.84 | 83.99 |
+| manga-ocr-charspot-v2-nano | 92.41 | 92.51 | 92.27 | 71.30 | 80.25 | 80.18 | 96.39 | 92.15 | 92.79 | 92.71 | 81.66 | 93.57 | 77.68 | 93.34 | 92.26 | 74.32 |
 | manga-ocr-base-CPT-flex | 91.71 | 91.91 | 91.40 | 70.54 | 79.46 | 83.11 | 94.50 | 91.22 | 92.39 | 92.16 | 73.37 | 92.09 | 87.02 | 92.00 | 92.66 | 84.29 |
 | manga-ocr-nar-small | 91.36 | 91.65 | 90.92 | 71.05 | 80.33 | 80.96 | 94.74 | 91.82 | 91.66 | 91.95 | 73.96 | 91.88 | 84.51 | 91.85 | 92.26 | 80.06 |
 | manga-ocr-charspot-small | 92.37 | 92.62 | 92.01 | 72.58 | 81.20 | 79.71 | 96.49 | 91.56 | 92.90 | 92.71 | 82.25 | 93.63 | 75.40 | 93.54 | 91.07 | 71.30 |
@@ -89,7 +96,11 @@ Mean over boxes of $1 - \mathrm{ED}/\max(|p|, |g|)$. The composite is the equal-
 | Model | All (7,789) | New (4,660) | v1.2 kept (3,129) | Hard (784) | Gold (1,266) | Non-printed (1,912) | Printed (5,877) | 1–4 ch (1,504) | 5–16 ch (4,675) | 17–32 ch (1,441) | >32 ch (169) | Vertical (7,158) | Horizontal (439) | Dialogue (6,948) | Narration (504) | Other (331) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ns3-98k | 99.24 | 99.25 | 99.23 | 96.52 | 97.68 | 98.27 | 99.56 | 98.35 | 99.44 | 99.63 | 98.45 | 99.31 | 98.56 | 99.31 | 99.46 | 97.66 |
+| manga-ocr-charspot-v2-base | 99.23 | 99.26 | 99.20 | 96.86 | 97.94 | 98.01 | 99.63 | 98.31 | 99.39 | 99.68 | 99.31 | 99.30 | 98.58 | 99.30 | 99.45 | 97.56 |
 | Hayai v2.7 Supernova p256 | 99.11 | 99.17 | 99.02 | 95.73 | 97.21 | 97.95 | 99.48 | 98.31 | 99.36 | 99.48 | 96.16 | 99.21 | 97.65 | 99.22 | 99.23 | 96.68 |
+| manga-ocr-charspot-v2-small | 99.10 | 99.12 | 99.07 | 96.49 | 97.68 | 97.68 | 99.56 | 98.21 | 99.26 | 99.52 | 99.02 | 99.21 | 97.85 | 99.21 | 99.24 | 96.79 |
+| manga-ocr-charspot-v2-tiny | 99.01 | 99.01 | 99.01 | 96.32 | 97.56 | 97.33 | 99.56 | 98.02 | 99.20 | 99.45 | 98.93 | 99.14 | 97.70 | 99.14 | 99.00 | 96.59 |
+| manga-ocr-charspot-v2-nano | 98.53 | 98.60 | 98.44 | 94.47 | 96.26 | 95.80 | 99.42 | 97.05 | 98.76 | 99.34 | 98.57 | 98.79 | 95.54 | 98.75 | 98.71 | 94.03 |
 | manga-ocr-base-CPT-flex | 98.31 | 98.38 | 98.21 | 93.19 | 95.44 | 95.84 | 99.11 | 96.69 | 98.57 | 99.36 | 96.59 | 98.42 | 96.68 | 98.41 | 98.81 | 95.45 |
 | manga-ocr-nar-small | 98.21 | 98.33 | 98.02 | 93.31 | 95.46 | 95.48 | 99.09 | 96.82 | 98.43 | 99.16 | 96.27 | 98.30 | 97.01 | 98.32 | 98.81 | 94.93 |
 | manga-ocr-charspot-small | 98.31 | 98.38 | 98.21 | 93.64 | 95.67 | 94.95 | 99.40 | 96.27 | 98.68 | 99.26 | 98.14 | 98.65 | 93.82 | 98.64 | 98.17 | 91.85 |
@@ -120,7 +131,11 @@ Mean over boxes of $1 - \mathrm{ED}/\max(|p|, |g|)$. The composite is the equal-
 | Model | All (7,789) | New (4,660) | v1.2 kept (3,129) | Hard (784) | Gold (1,266) | Non-printed (1,912) | Printed (5,877) | 1–4 ch (1,504) | 5–16 ch (4,675) | 17–32 ch (1,441) | >32 ch (169) | Vertical (7,158) | Horizontal (439) | Dialogue (6,948) | Narration (504) | Other (331) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ns3-98k | 83.93 | 83.97 | 83.86 | 72.70 | 78.36 | 83.73 | 83.99 | 83.24 | 84.98 | 82.79 | 70.41 | 83.85 | 85.42 | 83.62 | 86.71 | 86.40 |
+| manga-ocr-charspot-v2-base | 83.93 | 84.10 | 83.67 | 73.72 | 78.91 | 82.74 | 84.31 | 83.38 | 84.73 | 83.41 | 71.01 | 83.84 | 85.42 | 83.53 | 86.90 | 87.61 |
 | Hayai v2.7 Supernova p256 | 83.30 | 83.56 | 82.90 | 70.28 | 77.01 | 82.37 | 83.60 | 83.18 | 84.68 | 81.89 | 57.99 | 83.35 | 82.46 | 83.13 | 85.52 | 83.69 |
+| manga-ocr-charspot-v2-small | 83.25 | 83.41 | 83.00 | 72.07 | 77.80 | 81.17 | 83.92 | 83.31 | 84.04 | 82.10 | 70.41 | 83.38 | 81.78 | 83.00 | 86.90 | 83.38 |
+| manga-ocr-charspot-v2-tiny | 82.78 | 82.90 | 82.61 | 69.90 | 76.22 | 78.97 | 84.02 | 82.65 | 83.76 | 81.47 | 68.05 | 83.01 | 80.41 | 82.69 | 85.71 | 80.97 |
+| manga-ocr-charspot-v2-nano | 80.74 | 80.79 | 80.66 | 62.24 | 70.77 | 72.75 | 83.34 | 80.45 | 81.48 | 80.36 | 66.27 | 81.42 | 72.21 | 80.97 | 83.33 | 72.81 |
 | manga-ocr-base-CPT-flex | 80.60 | 80.77 | 80.35 | 62.12 | 70.93 | 76.15 | 82.05 | 80.52 | 81.73 | 79.67 | 57.99 | 80.60 | 80.87 | 80.18 | 85.32 | 82.18 |
 | manga-ocr-nar-small | 80.34 | 80.71 | 79.80 | 62.37 | 71.25 | 74.11 | 82.37 | 80.92 | 81.07 | 80.01 | 57.99 | 80.46 | 78.36 | 80.12 | 85.12 | 77.95 |
 | manga-ocr-charspot-small | 80.91 | 81.16 | 80.54 | 63.14 | 71.48 | 73.06 | 83.46 | 80.45 | 81.73 | 80.36 | 66.86 | 81.64 | 70.62 | 81.38 | 82.34 | 70.09 |
@@ -154,6 +169,10 @@ Boxes that are exact under RIN but not under NFKC alone, grouped by the characte
 |---|---|---|---|---|---|---|---|---|
 | ns3-98k | 941 | 533 | 315 | 69 | 28 | 7 | 0 | 2 |
 | Hayai v2.7 Supernova p256 | 925 | 529 | 305 | 69 | 25 | 7 | 0 | 2 |
+| manga-ocr-charspot-v2-base | 941 | 537 | 309 | 70 | 31 | 7 | 0 | 2 |
+| manga-ocr-charspot-v2-small | 933 | 531 | 309 | 70 | 28 | 7 | 0 | 2 |
+| manga-ocr-charspot-v2-tiny | 931 | 531 | 310 | 71 | 25 | 6 | 0 | 2 |
+| manga-ocr-charspot-v2-nano | 910 | 520 | 305 | 68 | 23 | 6 | 0 | 2 |
 | manga-ocr-nar-small | 858 | 500 | 278 | 47 | 18 | 7 | 0 | 0 |
 | nar-small-R16 | 907 | 529 | 298 | 62 | 22 | 7 | 0 | 2 |
 | manga-ocr-nar-small-distil | 819 | 492 | 257 | 39 | 18 | 6 | 0 | 0 |
@@ -178,57 +197,6 @@ Boxes that are exact under RIN but not under NFKC alone, grouped by the characte
 Labels keep the reader's spelling, and the same symbol is often written in several ways (see "Scoring" in the README). EM NFKC counts these spelling differences as errors and is listed for reference only.
 
 `score.py` also reports a 95% confidence interval for EM (Wilson).
-
-## A2. Speed details
-
-RTX 2080 Ti (11 GB), all models in fp16. The host is a 2× Xeon Gold 6148; each run is pinned with `taskset` to 8–10 cores (avoiding the cores isolated by the system), with `OMP_NUM_THREADS` / `MKL_NUM_THREADS` and similar capped at 8. Up to four models run at the same time, one per GPU. ns3-98k and Hayai v2.7 Supernova p256 were timed on a Xeon Platinum 8255C host. The one-page-at-a-time and first-crop columns are blank for these models.
-
-| Model | Per-image ms (mean / p50 / p90) | VRAM at batch 1 (MB) | Per-page ms (p50 / p90) | ms per box, per-page test | Composite, per-page outputs | Max img/s | Best batch | Reserved GB at best batch | Match with batch 1 at best batch | One page at a time, gap 0 / 10 / 30 s (ms) | First crop, warm / after 20 s idle (ms) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| ns3-98k | 15.6 / 15.1 / 19.8 | 288 | 55 / 98 | 7.28 | 98.91 | 215.4 | 32 | 8.0 | 100.0% | — | — |
-| Hayai v2.7 Supernova p256 | 33.3 / 31.0 / 44.6 | 1010 | 65 / 96 | 8.00 | 98.72 | 331.0 | 64 | 2.9 | 100.0% | — | — |
-| manga-ocr-base-CPT-flex | 11.0 / 10.1 / 15.9 | 1751 | 43 / 78 | 5.47 | 97.48 | 260.1 | 32 | 2.5 | 100.0% | 50 / 74 / 75 | 9.5 / 28.1 |
-| manga-ocr-nar-small | 9.1 / 8.9 / 9.9 | 1008 | 36 / 63 | 4.61 | 97.28 | 298.6 | 48 | 2.4 | 100.0% | 37 / 53 / 56 | 7.5 / 24.7 |
-| manga-ocr-charspot-small | 7.2 / 6.8 / 8.5 | 750 | 43 / 83 | 5.62 | 97.17 | 274.4 | 112 | 6.2 | 100.0% | 50 / 72 / 84 | 6.2 / 32.9 |
-| Hayai v2.5 Nova p384 | 54.0 / 52.5 / 54.3 | 532 | 252 / 321 | 26.33 | 96.63 | 175.2 | 48 | 1.5 | 100.0% | 245 / 289 / 282 | 51.5 / 81.7 |
-| Hayai v2.5 Nova p256 | 53.0 / 51.4 / 52.7 | 504 | 249 / 309 | 25.43 | 96.61 | 193.6 | 40 | 1.2 | 100.0% | 238 / 290 / 279 | 51.0 / 79.7 |
-| Hayai v2.5 Nova p512 | 55.4 / 53.5 / 54.8 | 567 | 264 / 343 | 28.07 | 96.58 | 111.4 | 40 | 1.5 | 99.8% | 258 / 326 / 320 | 52.6 / 92.4 |
-| manga-ocr-nar-small-distil | 8.4 / 8.2 / 9.2 | 945 | 35 / 65 | 4.66 | 96.37 | 286.9 | 48 | 2.5 | 97.7% | 35 / 51 / 60 | 7.0 / 40.3 |
-| Preview | 31.9 / 30.1 / 38.2 | 421 | 103 / 205 | 13.48 | 95.84 | 91.5 | 16 | 1.6 | 100.0% | 127 / 169 / 158 | 29.9 / 52.9 |
-| manga-ocr-charspot-nano | 5.2 / 4.7 / 6.6 | 412 | 28 / 57 | 3.71 | 95.74 | 633.3 | 8 | 1.7 | 100.0% | 33 / 54 / 76 | 4.3 / 27.7 |
-| Hayai v2.1 | 141.7 / 124.6 / 238.6 | 325 | 301 / 493 | 37.80 | 95.47 | 87.1 | 128 | 9.5 | 100.0% | 345 / 393 / 364 | 142.4 / 162.1 |
-| PaddleOCR-VL-For-Manga | 366.6 / 309.7 / 627.5 | 3754 | 1024 / 2332 | 153.66 | 95.06 | 6.6 | 10 | 9.2 | 99.8% | 1114 / 1424 / 1113 | 294.6 / 347.4 |
-| LoopNAR-α L2 | 35.6 / 35.2 / 36.9 | 317 | 71 / 123 | 9.15 | 94.73 | 243.4 | 48 | 8.7 | 100.0% | 76 / 99 / 126 | 35.2 / 58.7 |
-| LoopNAR-α L3 | 42.7 / 42.2 / 44.0 | 319 | 77 / 127 | 9.81 | 94.72 | 224.5 | 48 | 8.7 | 99.8% | 82 / 102 / 123 | 42.6 / 67.5 |
-| LoopNAR-α L1 | 29.0 / 28.5 / 30.3 | 316 | 63 / 120 | 8.45 | 94.16 | 259.1 | 56 | 8.7 | 99.8% | 72 / 95 / 116 | 28.2 / 51.1 |
-| baberuOCR v1.1 | 123.6 / 107.3 / 209.7 | 254 | 278 / 438 | 33.87 | 93.38 | 104.5 | 256 | 6.5 | 100.0% | 322 / 346 / 342 | 101.9 / 123.6 |
-| mangaOCR | 84.9 / 77.1 / 134.5 | 248 | 242 / 471 | 31.91 | 90.27 | 41.7 | 56 | 2.3 | 99.6% | 288 / 333 / 286 | 72.6 / 93.3 |
-| nar-small-R16 | 9.3 / 9.1 / 10.1 | 1008 | 38 / 68 | 4.92 | 98.12 | 283.8 | 48 | 2.8 | 100.0% | 40 / 54 / 66 | 7.8 / 40.9 |
-| e4 L3 | 42.8 / 42.4 / 44.2 | 343 | 72 / 111 | 9.03 | 97.30 | 226.6 | 32 | 10.1 | 100.0% | 75 / 96 / 103 | 41.6 / 64.8 |
-| e4 L2 | 35.5 / 34.9 / 36.8 | 341 | 64 / 108 | 8.22 | 97.29 | 267.5 | 48 | 7.3 | 100.0% | 68 / 89 / 96 | 34.9 / 57.9 |
-| e4 L1 | 28.3 / 27.9 / 29.6 | 340 | 58 / 104 | 7.62 | 97.15 | 281.9 | 24 | 7.3 | 100.0% | 63 / 84 / 92 | 28.0 / 52.2 |
-
-**Methods**
-
-- **Per-image latency**: batch = 1, single process, every one of the 7,789 crops timed individually (model preprocessing and decoding included, GPU-synchronized).
-- **Per-page**: the 7,789 crops are shuffled and split into 896 batches whose sizes are the real YOLO box counts of the 1,847 pool pages (mean 8.7, max 45); every crop appears exactly once and all models use the same batches (`speed/page_plan.json`). The first 5 batches are run once as warm-up and then timed with the rest. "Composite, per-page outputs" is computed from these batched outputs.
-- **Max throughput**: a fixed set of 512 crops (seed 0). Four CPU processes run the model's own preprocessing in parallel with the GPU; the main process uses 3 threads. The batch size is doubled until memory runs out or throughput drops twice, then refined in $[B/2, 2B]$ with step $B/4$; each point is the median of 3 runs. "Match" is the share of boxes whose output at the best batch size equals the batch = 1 output.
-- **One page at a time**: a resident process; each request is one whole page of crops (one batch), as when reading and recognizing page by page. Gaps between pages of 0 s (a chapter in one go), 10 s (fast reading) and 30 s (slow reading), 8 different pages per gap, 3 warm-up pages first; the page time median is reported.
-- **First crop**: the same 5 crops for every model (label length equal to the median), so autoregressive output lengths match. Warm: median of 3 back-to-back calls with the device busy; cold: the first call after 20 s idle. The median over the 5 crops is reported.
-
-**Idle down-clocking**: the card holds P2 (1350 MHz) for about 15.6 s of idle time, then drops to P8 (300 MHz), and the next request waits for the clock to recover. The 10 s and 30 s gaps of the one-page-at-a-time test include this effect.
-
-**Per-model notes**
-
-- **manga-ocr-nar-small, manga-ocr-nar-small-distil**: timed with the inference code released with the models (details on the model pages). manga-ocr-nar-small-distil was trained with int8 quantization; on the GPU its int8 arithmetic is simulated in fp16.
-- **manga-ocr-charspot-small, manga-ocr-charspot-nano**: timed with the CUDA backends released with the models (details on the model pages). manga-ocr-charspot-small runs in fp32; it resizes on the GPU, so in the max-throughput test the CPU workers only hand over the decoded images and the resize is part of the timed GPU call. manga-ocr-charspot-nano runs its dense network in fp16 and resizes in the CPU workers.
-- **nar-small-R16**: timed with the same code path and settings as manga-ocr-nar-small, with 161 output positions instead of 65 (its `cuda` backend gives the same outputs on all 7,789 boxes). The first-crop test ran while another job loaded the CPU of the machine and may read slightly high.
-- **e4, LoopNAR-α**: fp16; L1/L2/L3 are 1/2/3 decoder loops.
-- **PaddleOCR-VL-For-Manga**: batched inference computes vision attention per image, with at most 16 images per batch; in the per-page test, batches that run out of memory are split in half automatically, and the split is included in the timing.
-- **Hayai v2.1, Hayai v2.5 Nova, baberuOCR v1.1, mangaOCR**: we cast the weights to fp16 (in v1.2, the Hayai models ran with the fp16 autocast of their official code, baberuOCR in bf16 and mangaOCR in fp32). fp16 and fp32 outputs of these models were not compared.
-- Parameter counts come from the released weight files; mangaOCR's is estimated from the fp32 weight file size.
-
-**Comparison with v1.2 speeds**: v1.2 was timed on an RTX 3080 Ti with each model's default precision (bf16, fp32 or fp16 autocast), and its per-page test used v1.2 page sizes. Speed numbers from the two versions are not directly comparable. The v1.2 tables are kept at git tag `v1.2`.
 
 ## A3. LLM readers
 
@@ -394,6 +362,7 @@ Pre-filling saves time but can bias the reviewer toward the majority reading. Th
 | v1.3.3 | 2026-10-27 | label convention for circles: `〇` only as the kanji numeral zero, `○` for every other circle; 2 labels `〇` → `○` (10355287_6, 11075685_1; `text` and `text_rin`); all scores recomputed (EM −0.03 to +0.01 per model, ranking unchanged). RIN, other boxes and predictions unchanged; SFX set unchanged |
 | v1.3.3 (models) | 2026-11-10 | PaddleOCR-VL-1.6 manga LoRA v6 (sorryhyun/paddleocr-vl-1.6-manga-lora, folder `v6`) added to the leaderboard and the appendix tables, accuracy only (Ascend 910B, bf16; no speed, not in the charts); predictions in `data/predictions/batch1/paddleocr_vl_1_6_manga_lora_v6.jsonl`. Not run on the SFX set or under page batching. No box, label or scoring change |
 | v1.3.3 (models) | 2026-11-15 | Added main-set accuracy and CUDA speed measurements for ns3-98k and Hayai v2.7 Supernova p256. |
+| v1.3.3 (models) | 2026-12-26 | manga-ocr-charspot-v2-base, -small, -tiny and -nano (authors' models) added to the leaderboard and the appendix tables, accuracy only (`model.onnx`, fp32, on a CPU); predictions in `data/predictions/batch1/manga_ocr_charspot_v2_*.jsonl`; not run on the SFX set or page by page. Speed columns, speed sections and speed charts removed from the leaderboard, appendix and web page (reason in the README); the chart now plots accuracy against parameter count; `speed/` is kept as an archive. No box, label or scoring change |
 
 **Changes in v1.3**
 
